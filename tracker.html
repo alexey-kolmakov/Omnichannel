@@ -170,7 +170,7 @@ h1 { margin: 0; font-size: clamp(1.3rem, 5vw, 2.5rem); }
   <canvas id="clock"></canvas>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <span><h1>TRACKER</h1></span>
 </div>
-
+<div id="TR" style="cursor: pointer; padding: 12px; text-align: center; color: #666;">
  
   <!-- =====================================================
        ПОЧАТКОВІ ДАНІ
@@ -227,7 +227,7 @@ h1 { margin: 0; font-size: clamp(1.3rem, 5vw, 2.5rem); }
        ===================================================== -->
 
   <div class="card">
-  <div id="TR" style="cursor: pointer; padding: 12px; text-align: center; color: #666;">
+  
   <p class="footer">
     <span><h2>Поточні дані&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔️</h2></span>
   </p>
@@ -863,7 +863,7 @@ if (mor) {
   mor.onclick = () => {
     counters["mor"] = (counters["mor"] || 0) + 1;
     if (counters["mor"] >= 2) {
-      window.open("https://alexey-kolmakov.github.io/Omnichannel/mybuild.html", "_blank");
+      window.open("", "_blank");
     }
   };
 }
@@ -872,8 +872,8 @@ const tr = document.getElementById("TR");
 if (tr) {
   tr.onclick = () => {
     counters["TR"] = (counters["TR"] || 0) + 1;
-    if (counters["TR"] >= 2) {
-      window.open("https://github.com/alexey-kolmakov", "_blank");
+    if (counters["TR"] >= 5) {
+      window.open("https://alexey-kolmakov.github.io/Omnichannel/mybuild.html", "_blank");
     }
   };
 }
