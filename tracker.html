@@ -168,6 +168,7 @@ h1 { margin: 0; font-size: clamp(1.3rem, 5vw, 2.5rem); }
 
  <div style="display: flex; align-items: center; gap: 16px; padding: 12px; cursor: pointer;">
   <canvas id="clock"></canvas>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+ 
   <span><h1>TRACKER</h1></span>
 </div>
 <div id="TR" style="cursor: pointer; padding: 12px; text-align: center; color: #666;">
@@ -179,9 +180,8 @@ h1 { margin: 0; font-size: clamp(1.3rem, 5vw, 2.5rem); }
 
   <div class="card">
   
- 
-  <p class="footer">
-    <span><h2>Початкові дані&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔️</h2></span>
+  
+  <span><h2>Початкові дані&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;✔️</h2></span>
   </p>
 </div>
 <div id="GitYub">
@@ -864,6 +864,16 @@ if (GitYub) {
     counters["GitYub"] = (counters["GitYub"] || 0) + 1;
     if (counters["GitYub"] >= 2) {
       window.open("https://github.com/alexey-kolmakov", "_blank");
+    }
+  };
+}
+
+const TRACKER = document.getElementById("TRACKER");
+if (TRACKER) {
+  TRACKER.onclick = () => {
+    counters["TRACKER"] = (counters["TRACKER"] || 0) + 1;
+    if (counters["TRACKER"] >= 1) {
+      window.open("https://github.com/alexey-kolmakov/vok-df1/blob/main/tracker-data.json", "_blank");
     }
   };
 }
