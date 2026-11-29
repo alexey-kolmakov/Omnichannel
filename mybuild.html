@@ -717,6 +717,34 @@ tr.search-found { animation: highlight 0.5s; }
 </style>
 
 </head>
+    <!-- ... содержимое страницы ... -->
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            const page = document.getElementById(pageId);
+            if (page) page.style.display = 'block';
+
+            // Прокрутка к якорю
+            const hash = window.location.hash;
+            if (hash) {
+                const target = document.querySelector(hash);
+                if (target) {
+                    setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 50);
+                }
+            }
+        }
+
+        // Если страница открыта сразу с хешем (например, index.html#emails-page)
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.location.hash) {
+                const hash = window.location.hash.slice(1);
+                showPage(hash);
+            }
+        });
+    </script>
+</body>
+</html>
 <body>
 
 <!--ГОЛОВНЕ МЕНЮ (Мабуть завжди) --><div class="clock" id="clock"></div>
@@ -2797,7 +2825,7 @@ fi'>Копіювати</button></td>
 <!-- === вставка === -->
  <div id="ser" style="cursor: pointer; padding: 12px; text-align: center; color: #666;">
   <p class="footer">
-    <span>Зібрано: 07.11.2026</span>
+    <span>Зібрано: 𝟘𝟙.𝟙𝟚.𝟚𝟘𝟚𝟞</span>
   </p>
 
 </div>   
