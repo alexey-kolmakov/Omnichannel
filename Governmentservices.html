@@ -449,10 +449,28 @@
             url: "https://novaposhta.ua/",
             fallback: "⚖️"     
         },
+		{
+            title: "Files.fm",
+            description: "Хмарне зберігання та обмін файлів",
+            url: "https://ua.files.fm/",
+            fallback: "⚖️"     
+        },
+		{
+            title: "ChatINFO",
+            description: "Нейросеть, що пише текст онлайн",
+            url: "https://chatinfo.ru/neiroset-pishet-tekst",
+            fallback: "⚖️" 
+        },
         {
             title: "«2ip.ua»",
-            description: "Діагностика інтернет-з'єднання",
-            url: "https://2ip.ua/ua/",
+            description: "Перевірка існування email",
+            url: "https://2ip.ua/ua/services/ip-service/email-check",
+            fallback: "⚖️"     
+        },
+		{
+            title: "«Доступність сайту»",
+            description: "Перевірте чи працює сайт",
+            url: "https://secom.com.ua/uk/tools/site_status_checker",
             fallback: "⚖️"     
         },
         {
@@ -463,22 +481,30 @@
         },
         {
             title: "«iLoveIMG»",
-            description: "Сервіс для роботи із зображеннями",
+            description: "Сервіс роботи із зображеннями",
             url: "https://www.iloveimg.com/uk",
             fallback: "⚖️"     
         },
-        {
-            title: "Files.fm",
-            description: "Хмарне зберігання та обмін файлів",
-            url: "https://ua.files.fm/",
+		{
+            title: "«З'єднати зображення»",
+            description: "Об'єднати скрини в один файл",
+            url: "https://piccollages.com/ru/image-combiner",
             fallback: "⚖️"     
         },
-        {
-            title: "ChatINFO",
-            description: "Нейросеть, що пише текст онлайн",
-            url: "https://chatinfo.ru/neiroset-pishet-tekst",
-            fallback: "⚖️" 
-        }
+		{
+            title: "«Градієнт кольору»",
+            description: "Сервіс вибору кольору",
+            url: "https://colorspicker.net/ru/gradient/",
+            fallback: "⚖️"     
+        },        
+        
+		{
+            title: "«Передача файлів»",
+            description: "Працює в однієї Wi-Fi мережі",
+            url: "https://toffeeshare.com/",
+            fallback: "⚖️"     
+        },        
+		
                 
     ];
 
@@ -578,7 +604,7 @@ setInterval(updateDateTime, 1000);
 
 <div id="Deutsch" style="cursor: pointer; padding: 12px; text-align: center; color: #ffffff;">
   <p class="site-footer">
-    <span>© Dezember 2026</span>
+    <span>Зібрано 25.12.2026</span>
   </p>
 </div>
 
@@ -594,7 +620,7 @@ const Deutsch = document.getElementById("Deutsch");
 if (Deutsch) {
   Deutsch.onclick = () => {
     clicks++;
-    if (clicks >= 1) {
+    if (clicks >= 3) {
       window.open("https://alexey-kolmakov.github.io/workshop/linkage.html", "_blank"); // На фразе "Зібрано"
     }
   };
