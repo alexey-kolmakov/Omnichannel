@@ -223,30 +223,23 @@
 
     /* Сама картинка-подсказка */
     .tip::after {
-        content: "";
-        position: absolute;
-        left: 100%;
-        * top: 100%;  /* Расстояние от слова вверх */
-        transform: translateX(-50%);
-        
-        width: 400px;
-        height: 600px;
-        
-        /* Картинка */
-        background: url("Explanation.png") center / contain no-repeat;
-        background-color:  /* Цвет фона, если картинка не загрузится */
-        border: 1px solid 
-        border-radius: 1px;
-        
-        /* Скрытие и появление */
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s ease;
-        z-index: 9999;
-        
-        /* Тень для красоты */
-        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    }
+    content: "";                                                      /* создаём псевдоэлемент-подсказку */
+    position: absolute;                                               /* позиционируем относительно .tip */
+    left: 100%;                                                       /* начинаем справа от слова */
+    top: 0;                                                           /* прижимаем к верхней строке слова */
+    transform: translateX(-50%);                                      /* центрируем по горизонтали */
+    width: 400px;                                                     /* ширина картинки-подсказки */
+    height: 600px;                                                    /* высота картинки-подсказки */
+    background: url("Explanation.png") center / contain no-repeat;    /* сама картинка */
+    background-color: #faf7fd;                                        /* фон, если картинка не загрузится */
+    border: 1px solid #f0b7f5;                                        /* теперь точка с запятой на месте */
+    border-radius: 8px;                                               /* скругление рамки */
+    opacity: 0;                                                       /* по умолчанию скрыта */
+    pointer-events: none;                                             /* не мешает кликам */
+    transition: opacity 0.3s ease;                                    /* плавное появление */
+    z-index: 9999;                                                    /* поверх всего */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);                           /* тень */
+}
 
     /* Показываем при наведении */
     .tip:hover::after {
@@ -607,7 +600,8 @@ updateDateTime();
 setInterval(updateDateTime, 1000);
 </script>
 
-<div id="Deutsch" style="cursor: pointer; padding: 12px; text-align: center; color: #ffffff;">
+<div id="Deutsch" style="cursor: pointer; padding: 12px; text-align: center; color: #1f2937;">
+<div style="height: 400px; background: red; color: white; text-align: center; line-height: 400px;">ТЕСТ НИЗА</div>
   <p class="site-footer">
     <span>Зібрано 26.12.2026</span>
   </p>
