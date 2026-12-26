@@ -213,38 +213,36 @@
         }
     }
 
-    /* --- ПОДСКАЗКА (Всплывающая картинка) --- */
-    .tip {
-        position: relative;
-        display: inline;
-        cursor: pointer; /* Курсор меняется при наведении на слово */
-        border-bottom: 1px dashed #999; /* Пунктир, чтобы было видно, куда наводить */
-    }
-
-    /* Сама картинка-подсказка */
-    .tip::after {
-    content: "";                                                      /* создаём псевдоэлемент-подсказку */
-    position: absolute;                                               /* позиционируем относительно .tip */
-    left: 100%;                                                       /* начинаем справа от слова */
-    top: 0;                                                           /* прижимаем к верхней строке слова */
-    transform: translateX(-50%);                                      /* центрируем по горизонтали */
-    width: 400px;                                                     /* ширина картинки-подсказки */
-    height: 600px;                                                    /* высота картинки-подсказки */
-    background: url("Explanation.png") center / contain no-repeat;    /* сама картинка */
-    background-color: #faf7fd;                                        /* фон, если картинка не загрузится */
-    border: 1px solid #f0b7f5;                                        /* теперь точка с запятой на месте */
-    border-radius: 8px;                                               /* скругление рамки */
-    opacity: 0;                                                       /* по умолчанию скрыта */
-    pointer-events: none;                                             /* не мешает кликам */
-    transition: opacity 0.3s ease;                                    /* плавное появление */
-    z-index: 9999;                                                    /* поверх всего */
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);                           /* тень */
+    /* --- ПОДСКАЗКА (всплывающая картинка по центру экрана) --- */
+.tip {
+    cursor: pointer;                          /* курсор-рука при наведении на слово */
+    border-bottom: 1px dashed #999;           /* пунктир — видно, к чему относится подсказка */
+    /* position: relative больше НЕ нужен: якорем теперь весь экран */
 }
 
-    /* Показываем при наведении */
-    .tip:hover::after {
-        opacity: 1;
-    }
+.tip::after {
+    content: "";                              /* создаём саму картинку-подсказку */
+    position: fixed;                          /* координаты — от окна браузера, не от слова */
+    left: 50%;                                /* 50% ширины экрана — горизонтальный центр */
+    top: 50%;                                 /* 50% высоты экрана — вертикальный центр */
+    transform: translate(-50%, -50%);         /* сдвиг на полширины/полвысоты себя: точно по центру */
+    width: min(400px, 90vw);                  /* 400px, но не шире 90% экрана телефона */
+    height: 600px;                            /* высота картинки; при узком экране фон ужмётся сам */
+    background: url("Explanation.png") center / contain no-repeat;  /* картинка вписывается целиком */
+    background-color: #faf7fd;                /* фон, если картинка не загрузилась */
+    border: 1px solid #f0b7f5;                /* рамка (теперь с точкой с запятой!) */
+    border-radius: 8px;                       /* скругление рамки */
+    opacity: 0;                               /* по умолчанию скрыта */
+    pointer-events: none;                     /* не перехватывает касания */
+    transition: opacity 0.3s ease;            /* плавное появление */
+    z-index: 9999;                            /* поверх всех карточек и плашки часов */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);   /* тень для объёма */
+}
+
+.tip:hover::after,
+.tip:active::after {                          /* :active — показ и по касанию на телефоне */
+    opacity: 1;
+}
     </style>
 <header> 
 <h1></h1>
@@ -498,7 +496,7 @@
         },        
 		{
             title: "«Передача файлів»",
-            description: "Працює в однієї Wi-Fi мережі",
+            description: "Пристрої в одній мережі Wi-Fi",
             url: "https://toffeeshare.com/",
             fallback: "⚖️"     
         },        
@@ -601,7 +599,6 @@ setInterval(updateDateTime, 1000);
 </script>
 
 <div id="Deutsch" style="cursor: pointer; padding: 12px; text-align: center; color: #F1E0F5;">
-
   <p class="site-footer">
     <span><u>Зібрано 26.12.2026</u></span>
   </p>
